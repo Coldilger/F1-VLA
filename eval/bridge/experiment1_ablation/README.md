@@ -145,7 +145,7 @@ above. Implementation: [`f1_vla_policy_shuffled.py`](f1_vla_policy_shuffled.py)
 (`F1VLAShuffledInference`, subclasses `F1VLAInference` unchanged) +
 [`main_inference_shuffled.py`](main_inference_shuffled.py). Reuses
 Experiment 2's `oracle_indices` hook unchanged; the injected frame is drawn
-each control step from a fixed pool of 64 real Bridge frames loaded once at
+each replanning decision from a fixed pool of 64 real Bridge frames loaded once at
 startup (`_load_frame_pool`), sampled with a seed-dependent RNG so each of
 the 3 eval seeds is reproducible. Same 4-task × 3-seed × 24-episode protocol
 as variant 1 and the baseline.
@@ -159,8 +159,9 @@ identity is never read when building the pool. So while evaluating Carrot,
 the substituted frame can just as easily come from Spoon, Stack, or
 Eggplant (a genuinely different scene, and for Eggplant a different robot
 camera rig, `widowx_sink_camera_setup` vs. `widowx`) as from a different
-Carrot episode. A fresh index is drawn from this pool on **every control
-step** (`self._shuffle_rng.integers(...)`, reseeded from `--f1-seed`), not
+Carrot episode. A fresh index is drawn from this pool at **every replanning
+decision** (corrected 2026-12-01: in `_predict_new_chunk`, once per 4 executed
+steps, not every control step) (`self._shuffle_rng.integers(...)`, reseeded from `--f1-seed`), not
 fixed once per episode. This makes the finding below stronger than "doesn't
 care which episode" — it's "doesn't care which episode, which task, or
 which camera rig," provided some real Bridge frame occupies the slot.
