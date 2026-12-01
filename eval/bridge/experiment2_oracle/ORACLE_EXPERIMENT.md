@@ -1,5 +1,8 @@
 # Experiment 2: Oracle injection — F1-VLA
 
+> **Superseded 2026-12-01** for the live probe numbers below: see `README.md`
+> (matched observation and noise, 288 episodes, all four tasks).
+
 ## What this is and why it's grounded, not invented
 
 This experiment is not something we made up. It directly extends the

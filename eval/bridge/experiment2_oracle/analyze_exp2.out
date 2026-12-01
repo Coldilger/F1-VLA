@@ -1,0 +1,32 @@
+episodes 288, scenes 96, decisions 5400, chunk shape (4, 7)
+available: {'own': 5400, 'noise2': 5400, 'own2': 5400, 'oracle': 5400, 'real0': 5400, 'oracle_oth': 5175}
+non-finite: {'own': 0, 'noise2': 0, 'own2': 0, 'oracle': 0, 'real0': 0, 'oracle_oth': 0}
+exactly identical to own: {'noise2': 0, 'own2': 16, 'oracle': 50, 'real0': 61, 'oracle_oth': 0}
+
+| condition | n | rel: mean [95% CI] | median | p90 | p99 | max | no gripper: mean | median | cosine median |
+|---|---|---|---|---|---|---|---|---|---|
+| noise2 | 5400 | 79.0% [76.5, 81.4] | 76.4% | 126.4% | 223.5% | 473% | 150.4% | 94.0% | 0.722 |
+| own2 | 5400 | 0.3% [0.2, 0.3] | 0.2% | 0.3% | 1.0% | 39% | 0.5% | 0.2% | 1.000 |
+| oracle | 5400 | 0.3% [0.2, 0.3] | 0.2% | 0.3% | 1.2% | 44% | 0.5% | 0.2% | 1.000 |
+| real0 | 5400 | 0.3% [0.2, 0.3] | 0.2% | 0.3% | 0.9% | 44% | 0.5% | 0.2% | 1.000 |
+| oracle_oth | 5175 | 0.3% [0.2, 0.3] | 0.2% | 0.3% | 1.1% | 44% | 0.5% | 0.2% | 1.000 |
+
+paired by decision, rel(oracle) - rel(X) (positive = oracle farther from own):
+  oracle - own2: -0.01 pp [-0.03, +0.01], median -0.00, n=5400; no gripper -0.01 [-0.01, +0.00]
+  oracle - noise2: -78.70 pp [-81.16, -76.22], median -76.13, n=5400; no gripper -149.85 [-161.11, -138.87]
+  oracle - real0: -0.01 pp [-0.03, +0.01], median +0.00, n=5400; no gripper +0.01 [+0.00, +0.01]
+  oracle - oracle_oth: +0.00 pp [-0.01, +0.01], median -0.00, n=5175; no gripper -0.02 [-0.03, -0.01]
+
+by task (rel mean / median, %):
+  PutCarrotOnPlateInScene-v0: noise2 80.6/78.9; own2 0.3/0.2; oracle 0.3/0.2; real0 0.3/0.2; oracle_oth 0.3/0.2
+  PutEggplantInBasketScene-v0: noise2 88.6/84.4; own2 0.3/0.2; oracle 0.3/0.2; real0 0.3/0.2; oracle_oth 0.3/0.2
+  PutSpoonOnTableClothInScene-v0: noise2 72.6/69.2; own2 0.3/0.2; oracle 0.3/0.2; real0 0.3/0.2; oracle_oth 0.3/0.2
+  StackGreenCubeOnYellowCubeBakedTexInScene-v0: noise2 64.4/58.9; own2 0.2/0.2; oracle 0.2/0.2; real0 0.2/0.2; oracle_oth 0.2/0.2
+
+by decision index (rel mean, %): noise2 own2 oracle real0 oracle_oth
+  0-0: 65.4 0.2 0.2 0.2 0.2
+  1-4: 77.5 0.2 0.2 0.2 0.2
+  5-9: 78.9 0.3 0.3 0.3 0.3
+  10-19: 77.2 0.2 0.3 0.3 0.3
+  20-39: 91.1 0.3 0.3 0.3 0.3
+ANALYZE_EXIT=0
