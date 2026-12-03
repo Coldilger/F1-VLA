@@ -30,4 +30,4 @@ Stack (29 → 10 of 72, −26.4 pp [−38.9, −13.9], McNemar p = 3e-4), agains
 significant (p = 0.24). The action-only finetune (Exp 11) goes both ways
 (Carrot +9.7 pp, Stack −12.5 pp; p = 0.12). Mean, shuffle, every swap of
 Exp 6-7, the forecast of the other instruction (Exp 8) and the forecast
-scales with matched positions (Exp 9) stay within a few pp on every task.
+scales with matched positions (Exp 9) stay within ±8.3 pp of their reference on every task, with no per-task McNemar p below 0.1.
