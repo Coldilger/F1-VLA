@@ -13,7 +13,8 @@
 # ids matched to the deployed layout (POS_MATCH=1). Same episodes and seeds
 # as Experiment 1 (paired with exp1_baseline_seed$SEED). All jobs on H100 so
 # latencies are comparable. Required env vars: TASK, SEED, SCALES, POS_MATCH.
-# Optional: EP_END (default 24), TAG_SUFFIX.
+# Optional: EP_END (default 24), TAG_SUFFIX, EXEC (actions executed per
+# decision, of the 4 planned; default all 4 as deployed; replanning rate).
 
 set -u
 : "${TASK:?set TASK}"
@@ -21,7 +22,7 @@ set -u
 : "${SCALES:?set SCALES}"
 : "${POS_MATCH:?set POS_MATCH}"
 EP_END="${EP_END:-24}"
-CONDITION=scales${SCALES}_pos${POS_MATCH}
+CONDITION=scales${SCALES}_pos${POS_MATCH}${EXEC:+_exec$EXEC}
 ENTRY=/home/3295540/F1-VLA/eval/bridge/experiment9_scales/main_inference_scales.py
 export SCALES POS_MATCH
 export TIMING_OUT=/home/3295540/F1-VLA/eval/bridge/experiment9_scales/timing/${CONDITION}${TAG_SUFFIX:-}_seed${SEED}_${TASK}.json
@@ -58,7 +59,7 @@ esac
   "$ENTRY" \
   --f1-checkpoint-path /home/3295540/F1-VLA/outputs/bridge_finetune \
   --f1-stats-path /home/3295540/F1-VLA/outputs/bridge_finetune/bridge_orig_stats.json \
-  --f1-seed "$SEED" \
+  --f1-seed "$SEED" ${EXEC:+--f1-execute-steps $EXEC} \
   --ckpt-path /home/3295540/F1-VLA/outputs/bridge_finetune \
   --robot "$ROBOT" --policy-setup widowx_bridge \
   --control-freq 5 --sim-freq 500 --max-episode-steps "$MAX_STEPS" \

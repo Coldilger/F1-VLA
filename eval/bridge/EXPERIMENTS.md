@@ -19,23 +19,15 @@ LDA-1B forks, each with a model-specific implementation.
   mimic-video), or turn it on where the model normally doesn't (LDA-1B).
 - [`experiment2_oracle/`](experiment2_oracle/) — **Oracle injection.**
   Replace the predicted future with the ground-truth future, encoded
-  through each model's own pipeline. Tests whether a *perfect* forecast
-  would even be used if the model had one. Extends the case study in
-  mimic-video's own paper (arXiv:2512.15692, Section III / Fig. 2). A
-  **live, randomized-rollout probe** exists for F1 and mimic-video (n=24
-  episodes each — memorization-resistant, sourced from live SimplerEnv-
-  Bridge rollouts, not a replay of the training set) — for F1, oracle ≈ the
-  real policy's own action on successful episodes, reinforcing Experiment
-  1's "content doesn't matter much" reading; see each repo's own
-  `ORACLE_EXPERIMENT.md`. (An earlier offline replay-based probe existed for
-  F1/mimic; retired to `OFFLINE_PROBE_BACKLOG.md` in each repo — no
-  held-out split, not a citable result.) LDA-1B's live probe (via RoboCasa)
-  is done too — see LDA-1B's own copy. **Closed-loop success-rate evaluation
-  with the oracle actually driving the robot — the metric the precedent
-  paper itself reports — is not being pursued for any of the three models**,
-  not an outstanding TODO — it needs live human teleoperation per episode,
-  out of scope for this thesis; see the "Not pursued" section of
-  `ORACLE_EXPERIMENT.md`.
+  through each model's own pipeline, and compare actions at identical
+  states (same observation, same action noise). **Recomputed 2026-12-01**
+  (288 episodes, 5400 decisions): the real frame 3 steps ahead changes the
+  action by 0.3% of its norm, exactly like another sample of the model's
+  own forecast, the current frame or another episode's frame; another
+  action noise draw changes it by 79%. Earlier offline and live probes are
+  superseded (offline ones retired to `OFFLINE_PROBE_BACKLOG.md`: no
+  held-out split, not citable). Closed-loop with the oracle driving the
+  robot: Experiment 7 (`experiment6_7_swap/`, real frame t+3: −0.3 pp).
 - [`experiment3_cost/`](experiment3_cost/) — **Cost per decision.**
   Characterizes how much inference-time compute each model actually spends
   on its world-model computation, and at what latency/success-rate
@@ -65,3 +57,32 @@ LDA-1B forks, each with a model-specific implementation.
   after erasure. Level B (causal downstream re-injection) not started,
   scoped pending a extraction change that makes pose linearly recoverable at
   all. See `experiment5_erasure/README.md`.
+
+## Follow-up experiments (advisor's list) — status 2026-12-06
+
+Same paired protocol (288 episodes, Wilson / bootstrap 95% CIs, exact
+McNemar). Thesis chapter 6.
+
+- [`experiment6_7_swap/`](experiment6_7_swap/) — **Experiments 6–7,
+  forecast replacement and horizon shift** (points 1 and 6). Done: no
+  replacement — another episode, task or scene, own forecast ±1–2
+  decisions, real frame t−4 … t+16 including the trained horizon t+3 —
+  moves success by more than ±2.4 pp from the control (124/288).
+- [`experiment8_conflict/`](experiment8_conflict/) — **Experiment 8,
+  instruction–foresight conflict** (point 7). Done: the action follows the
+  instruction the action expert reads; a forecast made for the mirrored
+  instruction changes nothing (+1.0 pp [−7.3, +9.4]).
+- [`experiment9_scales/`](experiment9_scales/) — **Experiment 9, compute
+  vs. performance** (point 4). Done for forecast scales (1/2/4/6: flat,
+  143/136/140/143 of 288). Replanning frequency (1 or 2 of 4 planned
+  actions executed; `EXEC` in `scales_closed_loop.slurm`, `jobs_replan.txt`)
+  running.
+- [`experiment11_nogenloss/`](experiment11_nogenloss/) — **Experiment 11,
+  finetune without the forecasting loss** (point 5). Done: 139/288 vs.
+  140/288.
+- [`experiment12_eval/`](experiment12_eval/) — **Experiment 12, pipeline
+  audit** (point 9). Done: exact rotation state 154/288 (+4.9 pp
+  [−1.0, +10.4]), training history spacing 141/288; neither significant.
+- [`point10_by_task/`](point10_by_task/) — **Results by task** (point 10).
+  Done: no effect differs significantly between the four tasks (p ≥ 0.12).
+- Experiment 10 (perturbed starts, point 8): not started.
