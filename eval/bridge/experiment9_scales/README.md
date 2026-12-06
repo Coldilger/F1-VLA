@@ -108,3 +108,32 @@ matched 26 / 51 / 35 / 31; S = 1 shifted 25 / 45 / 33 / 25; S = 6 shifted
 
 Limits: one checkpoint, three policy seeds; S = 6 uses scale-5/6
 embeddings that were not finetuned on Bridge.
+
+## Replanning frequency (2026-12-06)
+
+Deployed F1-VLA plans 4 actions per decision and executes all 4. Here only
+the first 1 or 2 are executed before the next decision (`EXEC` in
+`scales_closed_loop.slurm` → `--f1-execute-steps`; 4 scales, deployed
+positions). The world-model history is still appended at every env step,
+so only how often a new plan is made changes. Same 288 episodes, paired
+with the Experiment 1 baseline (`exp1_baseline_seed{0,1,2}`). 24 jobs
+(`jobs_replan.txt`), all `EVAL_EXIT=0`; table from `analyze_scales.py`.
+
+| executed per decision | decisions per episode (mean) | success | paired diff vs deployed [95% CI] | McNemar p | lost / gained | latency per decision median, ms | inference time per executed action, ms |
+|---|---|---|---|---|---|---|---|
+| 1 | 75.0 | 95/288 = 33.0% [27.8, 38.6] | −15.6 pp [−22.2, −9.0] | < 0.0001 | 75 / 30 | 210.6 | 211 |
+| 2 | 37.5 | 150/288 = 52.1% [46.3, 57.8] | +3.5 pp [−3.1, +10.1] | 0.34 | 40 / 50 | 213.2 | 107 |
+| **4 (deployed)** | 18.75 | 140/288 = 48.6% [42.9, 54.4] | — | — | — | 213.2 | 53 |
+
+Per task (Carrot / Eggplant / Spoon / Stack, of 72): execute 1: 17 / 31 /
+24 / 23; execute 2: 25 / 50 / 41 / 34; deployed 25 / 50 / 36 / 29.
+
+**What this shows.** Replanning twice as often as deployed changes nothing
+measurable (+3.5 pp, CI contains 0) at twice the inference time per
+executed action. Replanning at every step costs −15.6 pp, and the loss is
+on all four tasks. Why is not tested here: the policy wrapper only
+changes when a new plan is requested (`f1_vla_policy.py`, `execute_steps`),
+so it is not a wrapper artefact, but whether the first planned action
+alone is a poor command (as for mimic-video, where the grasp sits in
+later plan steps) or replanning every step makes the arm hesitate was not
+measured.

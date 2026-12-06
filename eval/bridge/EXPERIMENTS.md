@@ -74,9 +74,9 @@ McNemar). Thesis chapter 6.
   instruction changes nothing (+1.0 pp [−7.3, +9.4]).
 - [`experiment9_scales/`](experiment9_scales/) — **Experiment 9, compute
   vs. performance** (point 4). Done for forecast scales (1/2/4/6: flat,
-  143/136/140/143 of 288). Replanning frequency (1 or 2 of 4 planned
-  actions executed; `EXEC` in `scales_closed_loop.slurm`, `jobs_replan.txt`)
-  running.
+  143/136/140/143 of 288). Replanning frequency (1 / 2 / 4 of 4 planned
+  actions executed): 95 / 150 / 140 of 288; every step −15.6 pp
+  [−22.2, −9.0], p < 0.0001; every second step +3.5 pp [−3.1, +10.1].
 - [`experiment11_nogenloss/`](experiment11_nogenloss/) — **Experiment 11,
   finetune without the forecasting loss** (point 5). Done: 139/288 vs.
   140/288.

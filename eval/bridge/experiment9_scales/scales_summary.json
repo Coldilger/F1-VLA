@@ -2,6 +2,7 @@
  {
   "scales": 1,
   "pos_match": 0,
+  "execute_steps": 4,
   "forecast_positions": 0,
   "action_position_shift": -29,
   "n_decisions": 5400,
@@ -42,6 +43,7 @@
  {
   "scales": 1,
   "pos_match": 1,
+  "execute_steps": 4,
   "forecast_positions": 0,
   "action_position_shift": 0,
   "n_decisions": 5400,
@@ -82,6 +84,7 @@
  {
   "scales": 2,
   "pos_match": 0,
+  "execute_steps": 4,
   "forecast_positions": 4,
   "action_position_shift": -25,
   "n_decisions": 5040,
@@ -122,6 +125,7 @@
  {
   "scales": 2,
   "pos_match": 1,
+  "execute_steps": 4,
   "forecast_positions": 4,
   "action_position_shift": 0,
   "n_decisions": 5400,
@@ -162,6 +166,7 @@
  {
   "scales": 4,
   "pos_match": 0,
+  "execute_steps": 4,
   "forecast_positions": 29,
   "action_position_shift": 0,
   "n_decisions": 1800,
@@ -202,6 +207,7 @@
  {
   "scales": 6,
   "pos_match": 0,
+  "execute_steps": 4,
   "forecast_positions": 90,
   "action_position_shift": 61,
   "n_decisions": 5400,
@@ -242,6 +248,7 @@
  {
   "scales": 6,
   "pos_match": 1,
+  "execute_steps": 4,
   "forecast_positions": 90,
   "action_position_shift": 0,
   "n_decisions": 5400,
@@ -271,6 +278,90 @@
    "PutEggplantInBasketScene-v0": 51,
    "PutSpoonOnTableClothInScene-v0": 35,
    "StackGreenCubeOnYellowCubeBakedTexInScene-v0": 31
+  },
+  "per_task_n": {
+   "PutCarrotOnPlateInScene-v0": 72,
+   "PutEggplantInBasketScene-v0": 72,
+   "PutSpoonOnTableClothInScene-v0": 72,
+   "StackGreenCubeOnYellowCubeBakedTexInScene-v0": 72
+  }
+ },
+ {
+  "scales": 4,
+  "pos_match": 0,
+  "execute_steps": 1,
+  "forecast_positions": 29,
+  "action_position_shift": 0,
+  "n_decisions": 21600,
+  "gpus": [
+   "NVIDIA H100 NVL",
+   "NVIDIA H200 NVL"
+  ],
+  "latency_ms_median": 210.6410605047131,
+  "latency_ms_p95": 213.63006185856648,
+  "n": 288,
+  "base_successes": 140,
+  "cond_successes": 95,
+  "cond_wilson": [
+   0.27811180743208846,
+   0.38608959497250367
+  ],
+  "diff": -0.15625,
+  "diff_ci95": [
+   -0.2222222222222222,
+   -0.09027777777777779
+  ],
+  "discordant_base_only": 75,
+  "discordant_cond_only": 30,
+  "mcnemar_p": 1.3153673146192195e-05,
+  "only_in_one": 0,
+  "per_task": {
+   "PutCarrotOnPlateInScene-v0": 17,
+   "PutEggplantInBasketScene-v0": 31,
+   "PutSpoonOnTableClothInScene-v0": 24,
+   "StackGreenCubeOnYellowCubeBakedTexInScene-v0": 23
+  },
+  "per_task_n": {
+   "PutCarrotOnPlateInScene-v0": 72,
+   "PutEggplantInBasketScene-v0": 72,
+   "PutSpoonOnTableClothInScene-v0": 72,
+   "StackGreenCubeOnYellowCubeBakedTexInScene-v0": 72
+  }
+ },
+ {
+  "scales": 4,
+  "pos_match": 0,
+  "execute_steps": 2,
+  "forecast_positions": 29,
+  "action_position_shift": 0,
+  "n_decisions": 10800,
+  "gpus": [
+   "NVIDIA H100 NVL",
+   "NVIDIA H200 NVL"
+  ],
+  "latency_ms_median": 213.2248824927956,
+  "latency_ms_p95": 216.75926938914927,
+  "n": 288,
+  "base_successes": 140,
+  "cond_successes": 150,
+  "cond_wilson": [
+   0.4632425363176832,
+   0.5778756593062443
+  ],
+  "diff": 0.034722222222222265,
+  "diff_ci95": [
+   -0.03125,
+   0.10069444444444442
+  ],
+  "discordant_base_only": 40,
+  "discordant_cond_only": 50,
+  "mcnemar_p": 0.34283311942078826,
+  "only_in_one": 0,
+  "per_task": {
+   "PutCarrotOnPlateInScene-v0": 25,
+   "PutEggplantInBasketScene-v0": 50,
+   "PutSpoonOnTableClothInScene-v0": 41,
+   "StackGreenCubeOnYellowCubeBakedTexInScene-v0": 34
   },
   "per_task_n": {
    "PutCarrotOnPlateInScene-v0": 72,
