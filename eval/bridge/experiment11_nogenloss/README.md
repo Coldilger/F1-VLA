@@ -138,6 +138,11 @@ with its own baseline, 288 episodes:
 | weight 0, `mean` | 139 | 141 | +0.7 pp [−3.8, +5.6] | 0.89 | 23 / 25 |
 | deployed, `mean` (Experiment 1) | 140 | 139 | −0.3 pp [−4.9, +4.2] | 1 | 21 / 20 |
 
+The deployed model's rows repeat Experiment 1 with this script's bootstrap;
+its CIs differ from Experiment 1's README by bootstrap resampling only (same
+pairs, same counts). The thesis cites Experiment 1's values (`zero`
+[−20.1, −7.3], `mean` [−4.5, +3.8]).
+
 Removing the forecast positions hurts the weight-0 model as much as the
 deployed one, although in the weight-0 model these positions hold no
 forecast (token accuracy 0.02). So Experiment 1's `zero` drop does not
