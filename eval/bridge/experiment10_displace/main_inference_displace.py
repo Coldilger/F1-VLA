@@ -25,6 +25,7 @@ import numpy as np
 
 SIMPLER_ENV_ROOT = "/home/3295540/F1-VLA/eval/bridge/SimplerEnv"
 sys.path.insert(0, SIMPLER_ENV_ROOT)
+sys.path.insert(0, "/home/3295540/F1-VLA")
 sys.path.insert(0, "/home/3295540/F1-VLA/eval/bridge")
 sys.path.insert(0, "/home/3295540/F1-VLA/eval/bridge/experiment6_7_swap")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

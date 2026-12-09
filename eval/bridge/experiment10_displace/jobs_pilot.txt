@@ -1,0 +1,18 @@
+# Pilot (2026-12-09): deployed F1, seed 0, 24 episodes/task; d=0 = no-op check + grasp timing
+815522 deployed t8 d0.0 PutCarrotOnPlateInScene-v0 medium_gpunew
+815523 deployed t8 d0.0 PutEggplantInBasketScene-v0 medium_gpunew
+815524 deployed t8 d0.0 PutSpoonOnTableClothInScene-v0 medium_gpunew
+815525 deployed t8 d0.0 StackGreenCubeOnYellowCubeBakedTexInScene-v0 medium_gpunew
+815526 deployed t8 d0.03 PutCarrotOnPlateInScene-v0 medium_gpunew
+815527 deployed t8 d0.03 PutEggplantInBasketScene-v0 medium_gpunew
+815528 deployed t8 d0.03 PutSpoonOnTableClothInScene-v0 medium_gpunew
+815529 deployed t8 d0.03 StackGreenCubeOnYellowCubeBakedTexInScene-v0 medium_gpunew
+815530 deployed t8 d0.06 PutCarrotOnPlateInScene-v0 medium_gpunew
+815531 deployed t8 d0.06 PutEggplantInBasketScene-v0 medium_gpunew
+815532 deployed t8 d0.06 PutSpoonOnTableClothInScene-v0 medium_gpunew
+815533 deployed t8 d0.06 StackGreenCubeOnYellowCubeBakedTexInScene-v0 medium_gpunew
+815534 deployed t16 d0.03 PutCarrotOnPlateInScene-v0 medium_gpuh200
+815535 deployed t16 d0.03 PutEggplantInBasketScene-v0 medium_gpuh200
+815536 deployed t16 d0.03 PutSpoonOnTableClothInScene-v0 medium_gpuh200
+815537 deployed t16 d0.03 StackGreenCubeOnYellowCubeBakedTexInScene-v0 medium_gpuh200
+# remaining: t16 d0.06 x4 submitted by feeder when queue has room

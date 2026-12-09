@@ -1,3 +1,6 @@
 smoke deployed d=0.05 PutCarrotOnPlateInScene-v0 ep0-4 814184
 smoke stale d=0.05 PutCarrotOnPlateInScene-v0 ep0-4 814185
 smoke deployed d=0 PutCarrotOnPlateInScene-v0 ep0-4 814186
+smoke2 deployed d=0.05 PutCarrotOnPlateInScene-v0 ep0-4 815318
+smoke2 stale d=0.05 PutCarrotOnPlateInScene-v0 ep0-4 815319
+smoke2 deployed d=0 PutCarrotOnPlateInScene-v0 ep0-4 815320

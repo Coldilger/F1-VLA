@@ -76,6 +76,13 @@ class DisplaceTap:
                 obs, rew, done, trunc, info = orig_step(action)
                 self.n += 1
                 u = env.unwrapped
+                if self.n == 1:  # the re-render path must give exactly what step gives
+                    again = self._obs_through_wrappers(u.get_obs())
+                    cam = next(iter(obs["image"]))
+                    ok = all(np.array_equal(obs["image"][c][k], again["image"][c][k])
+                             for c in obs["image"] for k in obs["image"][c])
+                    self.rec["rerender_check"] = bool(ok)
+                    print(f"[exp10] re-render check (step 1, camera {cam}): {ok}", flush=True)
                 if info.get("is_src_obj_grasped") and self.rec["first_grasp_step"] is None:
                     self.rec["first_grasp_step"] = self.n
                 if self.n == self.step_at:
@@ -107,10 +114,24 @@ class DisplaceTap:
         obj.set_angular_velocity(np.zeros(3))
         u.episode_source_obj_xyz_after_settle = new.copy()
         self.rec["displaced"] = True
-        new_obs = u.get_obs()
+        new_obs = self._obs_through_wrappers(u.get_obs())
         if set(new_obs) != set(obs):  # the evaluator must see the same structure
             raise RuntimeError(f"re-rendered obs keys differ: {sorted(new_obs)} vs {sorted(obs)}")
         return new_obs
+
+    def _obs_through_wrappers(self, raw):
+        """The unwrapped env's observation, converted by every observation
+        wrapper of the chain (innermost first), as env.step would return it."""
+        import gymnasium as gym
+
+        chain, e = [], self.env
+        while hasattr(e, "env"):
+            chain.append(e)
+            e = e.env
+        for w in reversed(chain):
+            if isinstance(w, gym.ObservationWrapper):
+                raw = w.observation(raw)
+        return raw
 
     def _flush(self):
         if self.rec is not None:
