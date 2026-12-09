@@ -38,7 +38,7 @@ baseline (49/96). Jobs: `jobs_pilot.txt`; summary: `python3 analyze_pilot.py`.
 | 8 | 3 cm | 38/96 | −11.5 pp [−22.9, 0.0] | 0.080 | 22 / 11 | 96/96 | 0 |
 | 8 | 6 cm | 24/96 | −26.0 pp [−36.5, −15.6] | <0.0001 | 29 / 4 | 96/96 | 0 |
 | 16 | 3 cm | 45/96 | −4.2 pp [−11.5, +3.1] | 0.42 | 9 / 5 | 53/96 | 43 |
-| 16 | 6 cm | running | | | | | |
+| 16 | 6 cm | 39/96 | −10.4 pp [−17.7, −3.1] | 0.013 | 12 / 2 | 53/96 | 43 |
 
 Per task at T_D = 8, 6 cm (of 24, baseline in brackets): Carrot 7 (10),
 Eggplant 4 (15), Spoon 10 (15), Stack 3 (9).
