@@ -16,3 +16,7 @@
 815536 deployed t16 d0.03 PutSpoonOnTableClothInScene-v0 medium_gpuh200
 815537 deployed t16 d0.03 StackGreenCubeOnYellowCubeBakedTexInScene-v0 medium_gpuh200
 # remaining: t16 d0.06 x4 submitted by feeder when queue has room
+815549 deployed t16 d0.06 PutCarrotOnPlateInScene-v0 medium_gpuh200
+815550 deployed t16 d0.06 PutEggplantInBasketScene-v0 medium_gpuh200
+815551 deployed t16 d0.06 PutSpoonOnTableClothInScene-v0 medium_gpuh200
+815552 deployed t16 d0.06 StackGreenCubeOnYellowCubeBakedTexInScene-v0 medium_gpuh200
