@@ -27,8 +27,28 @@ Code:
 Jobs: `jobs_smoke.txt` (814184–814186 crashed on two code bugs, fixed;
 815318–815320 passed). Success counts in the smoke (4 episodes) are not results.
 
-## Pilot (submitted 2026-12-09)
+## Pilot (2026-12-09)
 
-Deployed F1, seed 0, 4 tasks × 24 episodes, T_D ∈ {8, 16} × D ∈ {3, 6} cm,
-plus D = 0 at T_D = 8 (no-op check on all 96 episodes and first-grasp timing).
-Jobs: `jobs_pilot.txt`. Purpose: choose T_D and D before the main runs.
+Deployed F1, seed 0, 4 tasks × 24 episodes, paired with Exp 1's seed-0
+baseline (49/96). Jobs: `jobs_pilot.txt`; summary: `python3 analyze_pilot.py`.
+
+| T_D (step) | D | success | diff vs baseline [95% CI] | McNemar p | lost / gained | displaced | skipped (grasped before T_D) |
+|---|---|---|---|---|---|---|---|
+| 8 | 0 | 49/96 | 0.0 (all 96 outcomes identical) | 1.0 | 0 / 0 | 0 | 0 |
+| 8 | 3 cm | 38/96 | −11.5 pp [−22.9, 0.0] | 0.080 | 22 / 11 | 96/96 | 0 |
+| 8 | 6 cm | 24/96 | −26.0 pp [−36.5, −15.6] | <0.0001 | 29 / 4 | 96/96 | 0 |
+| 16 | 3 cm | 45/96 | −4.2 pp [−11.5, +3.1] | 0.42 | 9 / 5 | 53/96 | 43 |
+| 16 | 6 cm | running | | | | | |
+
+Per task at T_D = 8, 6 cm (of 24, baseline in brackets): Carrot 7 (10),
+Eggplant 4 (15), Spoon 10 (15), Stack 3 (9).
+
+First grasp of the source object without displacement (D = 0 run): never
+before step 9 (earliest 9–12 per task); median step 19 / 14 / 18 / 16
+(Carrot / Eggplant / Spoon / Stack); by step 16, 43 of the 73 grasping
+episodes have already grasped.
+
+Reading: at T_D = 16 almost half the episodes are already past the grasp,
+so the displacement is skipped there; T_D = 8 displaces every episode
+before any grasp. 3 cm is mostly absorbed (−11.5 pp, interval touches 0);
+6 cm costs a clear −26 pp and leaves room above the floor (24/96).
