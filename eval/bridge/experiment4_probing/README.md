@@ -288,3 +288,26 @@ predicted there.
       `LDA-1B/eval/bridge/experiment4_probing/README.md`. Notably different
       result: LDA's shared `vl_embs` backbone *does* encode both current and
       future pose, nonlinearly.
+
+## Suspected flaw in the ridge probe (2026-12-13, code reading, not yet tested)
+
+`ridge_fit_predict` in `train_probe.py` and `compare_targets.py` (the same
+function is copied into the mimic-video and LDA-1B probes) has no intercept,
+and the targets are not centred. The features are standardised on the train
+split, so on the train split every prediction `X @ w` has mean zero whatever
+`w` is: the probe cannot output the targets' mean. For the absolute current
+pose (non-zero mean) this alone would make ridge far worse than the constant
+predictor; for the future delta (mean near zero) it would not matter. That is
+the pattern seen in all three models (ridge current pose −254% / −251% /
+−229%, future delta near 0%), and the MLP probes, which have a bias, give
+current-pose gains of −0.1% (F1-VLA), −7.7% (mimic-video) and +60% (LDA-1B).
+A second, smaller issue: the cross-validation that picks `alpha` splits the
+train set by sample, not by episode, so near-duplicate frames of one episode
+fall on both sides.
+
+If this holds, the −250% figures are an artefact, and the honest reading for
+F1-VLA and mimic-video is "current pose is not decodable beyond its mean"
+(MLP ≈ constant), not "the probe is 3.5× worse than a constant". To test:
+centre the targets (or add an intercept), group the CV folds by episode, and
+rerun. The feature files were lost in the October scratch purge, so this
+needs a re-extraction.
