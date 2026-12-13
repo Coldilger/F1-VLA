@@ -52,3 +52,20 @@ Reading: at T_D = 16 almost half the episodes are already past the grasp,
 so the displacement is skipped there; T_D = 8 displaces every episode
 before any grasp. 3 cm is mostly absorbed (−11.5 pp, interval touches 0);
 6 cm costs a clear −26 pp and leaves room above the floor (24/96).
+
+## Main runs (submitted 2026-12-13)
+
+T_D = 8, D = 6 cm (chosen from the pilot: every episode displaced before any
+grasp, a clear effect with room above zero). 4 tasks × 24 episodes × seeds 0–2
+= 288 episodes per condition, submitted through `~/slurm_util/feeder.sh`
+(labels `f1e10_*` in `~/slurm_util/queue.txt`, job ids in `queue_done.txt`).
+
+| condition | displaced run (tag) | undisplaced reference |
+|---|---|---|
+| deployed F1 | `exp10_deployed_t8_d6_seedS` | `exp1_baseline_seedS` |
+| action-only finetune (Exp 11) | `exp10_deployed_t8_d6_seedS_nogenloss` | `exp1_baseline_seedS_nogenloss` |
+| own forecast through the swap hook | `exp10_control_t8_d6_seedS` | `exp67_control_seedS` |
+| stale forecast (2 decisions from T_D) | `exp10_stale_t8_d6_seedS` | `exp10_stale_t8_d0_seedS` |
+
+Tests: (deployed − action-only) with displacement vs without; (stale −
+control) with displacement vs without; paired by task, seed and episode.
