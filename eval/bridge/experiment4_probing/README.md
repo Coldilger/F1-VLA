@@ -289,7 +289,7 @@ predicted there.
       result: LDA's shared `vl_embs` backbone *does* encode both current and
       future pose, nonlinearly.
 
-## Suspected flaw in the ridge probe (2026-12-13, code reading, not yet tested)
+## Flaw in the ridge probe (found 2026-12-13 by code reading, tested 2026-12-14)
 
 `ridge_fit_predict` in `train_probe.py` and `compare_targets.py` (the same
 function is copied into the mimic-video and LDA-1B probes) has no intercept,
@@ -311,3 +311,33 @@ F1-VLA and mimic-video is "current pose is not decodable beyond its mean"
 centre the targets (or add an intercept), group the CV folds by episode, and
 rerun. The feature files were lost in the October scratch purge, so this
 needs a re-extraction.
+
+### Test (2026-12-14, job 828485, `probe_fixed.py`)
+
+Features re-extracted with the same code and checkpoint (deployed finetune);
+the original probe reproduces the old numbers exactly (−254.2% and −144.0%
+for current pose). Same episode-level train/val split for every row; gain =
+1 − probe L1 / constant-predictor L1 on the held-out episodes.
+
+| sample | target | original | + intercept | + intercept, episode-grouped CV |
+|---|---|---|---|---|
+| 40 episodes × 10 frames (n = 400) | current pose | −254.2% | −18.4% | **+12.3%** |
+| | future delta | −19.3% | −19.4% | **−0.9%** |
+| 1000 episodes × 1 frame (n = 1000) | current pose | −144.0% | +7.2% | **+7.2%** |
+| | future delta | +0.2% | +0.1% | **+0.1%** |
+
+(With one frame per episode the grouped and ungrouped folds are the same.)
+
+Reading:
+
+- The −254% / −144% were an artefact of the missing intercept, as suspected.
+  The probe's own numbers are now in the range the MLP probe gave.
+- With the fix, the pooled features carry a little of the current pose
+  (+7% to +12% over the constant) and nothing of the future delta (−1% to
+  +0.1%). So the result for F1-VLA stays "no decodable future information",
+  but the caveat stays too: the probe recovers only a small part of the
+  current pose, so the features (mean-pooled forecast tokens) are a weak
+  readout, and a null on the future delta is weak evidence on its own.
+- The same function is in the mimic-video and LDA-1B probes; they need the
+  same rerun (features also lost in the purge).
+
