@@ -174,3 +174,41 @@ information beyond the true current pose: the conditional gain is never
 positive and is significantly negative for LDA-1B; the residual version
 finds at most 1–2%. LDA-1B rests on 16 episodes; an extension to 48
 (`experiment4_probing/probe_more.slurm`, scene seeds 7016–7047) is running.
+
+## Other hidden states: full forecast tokens and the action expert (2026-12-16, `extract_features_v2.py`, `probe_ci.py`)
+
+Question from the rehearsal: is the null above a property of the readout
+(30 forecast tokens compressed to 32 random directions each), or of the
+model? Same 40 episodes × 10 frames, same targets (pose change over the next
+5 steps), same cross-fitted probe and intervals as the table above
+(jobs 836459–836461). Features:
+
+- **forecast tokens, full**: output of the generation expert at the 30
+  forecast positions, all 30 × 1024 values, no compression (alpha grid
+  extended to 1e9 with `--alpha-max-log 9`; chosen alphas are inside it).
+- **action expert, first / last flow step**: output of the action expert
+  at the action-chunk positions (4 × 1024) on the first and the last of the
+  10 denoising steps.
+
+| gain over constant, % (95% CI) | forecast, compressed (above) | forecast, full | action expert, first step | action expert, last step |
+|---|---|---|---|---|
+| current pose from features | +5.0 [−0.1, +9.6] | +5.8 [+0.9, +10.7] | +7.5 [+3.6, +11.3] | +3.6 [+0.7, +6.3] |
+| future change from features | −0.0 [−0.2, +0.2] | +0.2 [−0.2, +0.6] | +29.4 [+24.9, +33.6] | +25.0 [+20.5, +29.2] |
+| future change from the true current pose | +0.4 [−1.2, +1.9] | +0.4 [−1.2, +1.9] | +0.4 [−1.2, +1.9] | +0.4 [−1.2, +1.9] |
+| **conditional (points)** | **−0.5 [−1.9, +1.2]** | **−0.3 [−1.9, +1.4]** | **+29.1 [+24.8, +33.3]** | **+24.9 [+20.5, +29.1]** |
+| residual future from features | +0.3 [−0.1, +0.6] | +0.8 [+0.1, +1.4] | +28.6 [+24.3, +32.6] | +24.4 [+20.4, +28.2] |
+
+Reading:
+
+- The compression was not hiding anything: the full forecast tokens give the
+  same null on the future (+0.2%, conditional −0.3 points).
+- The action expert's hidden state does predict the next 5 steps of motion
+  (about +25–29%, beyond the true current pose). This is expected and is
+  **not** evidence that foresight is used: the action expert receives the
+  robot state as an input token and its output is the action chunk for
+  exactly these steps, so it encodes the plan the robot then executes.
+  It is a positive control: the same probe, on the same frames, finds
+  future-motion information where the model has it.
+- Together: inside F1-VLA, information about the upcoming motion exists
+  (action expert) but is not readable from the forecast tokens that the
+  action expert attends to.

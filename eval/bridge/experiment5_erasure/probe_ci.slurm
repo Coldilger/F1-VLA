@@ -12,4 +12,4 @@ set -u
 ulimit -t unlimited
 cd /home/3295540/F1-VLA/eval/bridge/experiment5_erasure
 E4=../experiment4_probing
-/home/3295540/.conda/envs/f1_vla_eval/bin/python probe_ci.py --features ${FEATURES:-$E4/features_finetuned.npz} --current-pose ${FEATURES:-$E4/current_pose.npz} --json-out ${OUT:-probe_ci.json}
+/home/3295540/.conda/envs/f1_vla_eval/bin/python probe_ci.py --features ${FEATURES:-$E4/features_finetuned.npz} --current-pose ${FEATURES:-$E4/current_pose.npz} --json-out ${OUT:-probe_ci.json} ${EXTRA:-}

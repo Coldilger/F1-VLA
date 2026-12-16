@@ -341,3 +341,13 @@ Reading:
 - The same function is in the mimic-video and LDA-1B probes; they need the
   same rerun (features also lost in the purge).
 
+
+## Full forecast tokens and the action expert (2026-12-16)
+
+`extract_features_v2.py` (job 836288) re-extracts the same 400 frames with
+the forecast tokens uncompressed (30 × 1024) and the action expert's output
+(first and last flow step). Cross-fitted results are in
+`../experiment5_erasure/README.md`, section "Other hidden states": the full
+forecast tokens are null on the future like the compressed ones; the action
+expert predicts the next 5 steps (+25–29%), a positive control, since its
+output is the action plan itself.

@@ -78,7 +78,11 @@ def main():
     ap.add_argument("--boot", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--json-out")
+    ap.add_argument("--alpha-max-log", type=float, default=6.0,
+                    help="upper end of the ridge alpha grid, log10 (raise for very wide features)")
     args = ap.parse_args()
+    if args.alpha_max_log != 6.0:
+        globals()["ALPHAS"] = np.logspace(-1, args.alpha_max_log, int(round(22 * (args.alpha_max_log + 1) / 7)))
 
     d = np.load(args.features, allow_pickle=True)
     X = d["features"].astype(np.float64)

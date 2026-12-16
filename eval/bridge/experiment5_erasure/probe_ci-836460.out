@@ -1,0 +1,12 @@
+../experiment4_probing/features_v2_act_first.npz: n=400 dim=4096 episodes=40 k=4 repeats=5
+  repeat 1/5 done
+  repeat 2/5 done
+  repeat 3/5 done
+  repeat 4/5 done
+  repeat 5/5 done
+  current         +7.5%  [+3.6, +11.3]
+  future         +29.4%  [+24.9, +33.6]
+  future_pose     +0.4%  [-1.2, +1.9]
+  future_both    +29.6%  [+25.1, +33.7]
+  residual       +28.6%  [+24.3, +32.6]
+  conditional    +29.1%  [+24.8, +33.3]
